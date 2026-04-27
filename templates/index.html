@@ -1,0 +1,169 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Excel to Excel Converter</title>
+    <style>
+      /* Reset & basic */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        /* background: linear-gradient(135deg, #b167fa, #035cf6);  remove this if you want only image */
+        background-image: url("{% static 'image/Cat_background.jpeg' %}");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+
+      .container {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(20px);
+        padding: 40px 35px;
+        border-radius: 20px;
+        width: 100%;
+        max-width: 450px;
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        text-align: center;
+        color: #fff;
+      }
+
+      h2 {
+        font-size: 26px;
+        margin-bottom: 25px;
+        letter-spacing: 1px;
+        color: #4e0303;
+        text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      select,
+      input[type="file"] {
+        padding: 14px 15px;
+        border-radius: 12px;
+        border: none;
+        font-size: 16px;
+        outline: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      select {
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff;
+        appearance: none;
+      }
+
+      select:hover,
+      select:focus {
+        background: rgba(255, 255, 255, 0.25);
+      }
+
+      input[type="file"] {
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff;
+        border: 1px dashed rgba(255, 255, 255, 0.5);
+      }
+
+      input[type="file"]:hover {
+        background: rgba(255, 255, 255, 0.25);
+      }
+
+      button {
+        padding: 14px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(90deg, #ff512f, #dd2476);
+        color: #fff;
+        font-size: 17px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.4s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      }
+
+      pre {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 20px;
+        border-radius: 15px;
+        font-size: 14px;
+        color: #fff;
+        overflow-x: auto;
+        max-height: 250px;
+        margin-top: 25px;
+        text-align: left;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      /* Custom arrow for select */
+      select {
+        padding: 14px 15px;
+        border-radius: 12px;
+        border: none;
+        font-size: 16px;
+        outline: black;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: rgba(255, 255, 255, 0.15); /* glass look */
+        color: #482bb0; /* new text color (gold) */
+        backdrop-filter: blur(10px);
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=US-ASCII,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12'><polygon points='0,0 12,0 6,6' fill='white'/></svg>");
+        background-repeat: no-repeat;
+        background-position: right 15px center;
+      }
+
+      select:hover,
+      select:focus {
+        background: rgba(255, 255, 255, 0.25);
+      }
+
+      @media (max-width: 500px) {
+        .container {
+          padding: 30px 25px;
+        }
+
+        h2 {
+          font-size: 22px;
+        }
+
+        select,
+        input[type="file"],
+        button {
+          font-size: 15px;
+          padding: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Upload Excel file to convert to Updated Excel</h1>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <input type="file" name="excel_file" accept=".xls,.xlsx" required />
+      <button type="submit">Convert & Download</button>
+    </form>
+  </body>
+</html>
